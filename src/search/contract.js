@@ -96,6 +96,34 @@ export function toQuery(search) {
 }
 
 /**
+ * The sites a search can be narrowed to, in order: the package's filter_sites
+ * (the sites a result opens in, by name), each one known to sites.json; for a
+ * package without that list, every site but the search, by name.
+ *
+ * @param {Map<string, object>} sites siteIndex
+ * @param {unknown} list sites.json filter_sites
+ */
+export function filterSites(sites, list) {
+  if (Array.isArray(list)) return list.filter((slug) => sites.has(slug)).map((slug) => sites.get(slug))
+  return [...sites.values()].filter((s) => s.kind !== 'search').sort((a, b) => a.name.localeCompare(b.name))
+}
+
+/**
+ * A result's link to a site: its name and address. The package's `url` is
+ * taken only when it is the very address siteUrl writes from sites.json, so a
+ * link can never lead outside the sites' origins.
+ *
+ * @param {Map<string, object>} sites siteIndex
+ * @param {{ site: string, path: string, name?: string, url?: string }} link a document's link
+ * @returns {{ name: string, href: string | null }}
+ */
+export function linkOf(sites, link) {
+  const href = siteUrl(sites, link?.site, link?.path)
+  const name = typeof link?.name === 'string' && link.name ? link.name : sites.get(link?.site)?.name ?? ''
+  return { name, href: href && (link?.url === undefined || link.url === href) ? href : null }
+}
+
+/**
  * The address of a route on a site of sites.json; null for an unknown slug or
  * a route that is not one. The page is `<origin>/#<route>`, as every site's.
  */
@@ -109,15 +137,16 @@ export function siteUrl(sites, slug, route) {
  * The Meilisearch filter for a search, built only from checked values.
  *
  * The years keep legacy's rule (islamicart's database_results.php): an item
- * counts when its dates meet the range, `coalesce(end, start) >= since` and
- * `start <= until`. An item without dates is left out once a year is given.
+ * counts when its dates meet the range, `date_to >= since` (the package's
+ * last year: the end, else the start) and `start <= until`. An item without
+ * dates is left out once a year is given.
  */
 export function filterOf(search) {
   const filters = []
   if (search.searchlang) filters.push(`languages = "${search.searchlang}"`)
   if (search.site) filters.push(`sites.site = "${search.site}"`)
   if (search.type) filters.push(`type = "${search.type}"`)
-  if (search.since) filters.push(`(end_date >= ${search.since} OR (end_date IS NULL AND start_date >= ${search.since}))`)
+  if (search.since) filters.push(`date_to >= ${search.since}`)
   if (search.until) filters.push(`start_date <= ${search.until}`)
   return filters
 }

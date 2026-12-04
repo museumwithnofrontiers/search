@@ -4,8 +4,8 @@ import { useRoute, useRouter } from 'vue-router'
 import { useI18n, useLocale, useSiteConfig } from '@museumwnf/viewer-core'
 import sitesFile from '@museumwnf/search-data/sites.json'
 import manifest from '@museumwnf/search-data/manifest.json'
-import { FIELDS, TYPES, parseQuery, siteIndex, siteUrl, toQuery } from '../search/contract.js'
-import { PAGE_SIZE, inLanguage, searchItems } from '../search/api.js'
+import { FIELDS, TYPES, filterSites, linkOf, parseQuery, siteIndex, siteUrl, toQuery } from '../search/contract.js'
+import { PAGE_SIZE, inLanguage, localesOf, searchItems } from '../search/api.js'
 
 // The global search (inventory-app M15, ADR 005): every item a site shows,
 // searched in every language through search.metanull.eu, each result opening
@@ -19,8 +19,10 @@ const config = useSiteConfig()
 
 const sites = siteIndex(sitesFile)
 const languages = manifest.languages ?? []
-// The sites an item can open in, for the filter: the search site itself shows none.
-const siteOptions = [...sites.values()].filter((s) => s.kind !== 'search').sort((a, b) => a.name.localeCompare(b.name))
+const locales = localesOf(manifest.language_details)
+const languageNames = new Map((manifest.language_details ?? []).map((l) => [l.code, l.name]))
+// The sites a search can be narrowed to: the package's list.
+const siteOptions = filterSites(sites, sitesFile.filter_sites)
 
 const search = computed(() => parseQuery(route.query, { sites, languages }))
 const term = ref(search.value.q)
@@ -44,7 +46,7 @@ async function run(offset = 0) {
   controller = new AbortController()
   state.value = 'loading'
   try {
-    const page = await searchItems(config.search.api, s, offset, { signal: controller.signal, languages })
+    const page = await searchItems(config.search.api, s, offset, { signal: controller.signal, languages, locales })
     hits.value = offset === 0 ? page.hits : [...hits.value, ...page.hits]
     total.value = page.total
     state.value = 'done'
@@ -92,23 +94,27 @@ const fieldLabel = (field) =>
 const typeLabel = (type) =>
   type === 'object' ? t('search.type.object') : type === 'monument' ? t('search.type.monument') : type === 'detail' ? t('search.type.detail') : ''
 
+// A package language's name in itself: the package's, else the browser's.
 const languageName = (code) => {
+  if (languageNames.get(code)) return languageNames.get(code)
   try {
-    return new Intl.DisplayNames([code === 'se' ? 'sv' : code], { type: 'language' }).of(code === 'se' ? 'sv' : code)
+    return new Intl.DisplayNames([code], { type: 'language' }).of(code)
   } catch {
     return code.toUpperCase()
   }
 }
+
+// The display language as the package names it: viewer-i18n's interface
+// calls Swedish `se`, the package (ISO 639-1) `sv`.
+const contentLanguage = computed(() => (locale.value === 'se' ? 'sv' : locale.value))
 
 const results = computed(() =>
   hits.value.map((hit) => ({
     id: hit.id,
     type: TYPES.includes(hit.type) ? hit.type : '',
     picture: typeof hit.picture === 'string' && hit.picture.startsWith('https://') ? hit.picture : '',
-    shown: inLanguage(hit, locale.value),
-    links: (hit.sites ?? [])
-      .map((link) => ({ name: sites.get(link.site)?.name ?? '', href: siteUrl(sites, link.site, link.path) }))
-      .filter((link) => link.href),
+    shown: inLanguage(hit, contentLanguage.value),
+    links: (hit.sites ?? []).map((link) => linkOf(sites, link)).filter((link) => link.href),
   })),
 )
 const back = computed(() => {

@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest'
-import { attributesOf, filterOf, parseQuery, siteIndex, siteUrl, toQuery } from '../src/search/contract.js'
-import { inLanguage, searchItems } from '../src/search/api.js'
+import { attributesOf, filterOf, filterSites, linkOf, parseQuery, siteIndex, siteUrl, toQuery } from '../src/search/contract.js'
+import { inLanguage, localesOf, searchItems } from '../src/search/api.js'
 
 const sites = siteIndex({
   schema: 'mwnf.search/1',
@@ -73,7 +73,7 @@ describe('the request', () => {
   it('filters only on checked values and asks for every word', async () => {
     const fetchImpl = vi.fn(async () => ({ ok: true, json: async () => ({ hits: [{ id: 'a' }], estimatedTotalHits: 1 }) }))
     const search = parseQuery({ q: 'المحراب', searchlang: 'ar', site: 'ceramics', type: 'object' }, lists)
-    const page = await searchItems('https://search.example', search, 20, { fetch: fetchImpl })
+    const page = await searchItems('https://search.example', search, 20, { fetch: fetchImpl, locales: { ar: 'ara' } })
     expect(page).toEqual({ hits: [{ id: 'a' }], total: 1 })
     const [url, init] = fetchImpl.mock.calls[0]
     expect(url).toBe('https://search.example/indexes/items/search')
@@ -87,7 +87,7 @@ describe('the request', () => {
 
   it('keeps legacy\'s date rule: the dates meet the range', () => {
     expect(filterOf(parseQuery({ q: 'x', since: '-300', until: '1200' }, lists))).toEqual([
-      '(end_date >= -300 OR (end_date IS NULL AND start_date >= -300))',
+      'date_to >= -300',
       'start_date <= 1200',
     ])
     expect(filterOf(parseQuery({ q: 'x', until: '1200' }, lists))).toEqual(['start_date <= 1200'])
@@ -113,5 +113,34 @@ describe('the request', () => {
     expect(inLanguage(hit, 'ar').name).toBe('محراب')
     expect(inLanguage(hit, 'fr')).toMatchObject({ language: 'en', name: 'Mihrab', partner: 'MIA', dates: '12th c.' })
     expect(inLanguage({ languages: ['ar'], texts: { ar: { name: 'محراب' } } }, 'fr')).toMatchObject({ language: 'ar', name: 'محراب' })
+  })
+
+  it('shows a result in the language the package chose for it', () => {
+    const hit = { languages: ['ar', 'fr'], display_language: { de: 'fr' }, texts: { ar: { name: 'محراب' }, fr: { name: 'Mihrab (fr)' } } }
+    expect(inLanguage(hit, 'de')).toMatchObject({ language: 'fr', name: 'Mihrab (fr)' })
+    // A choice the texts do not back is ignored.
+    expect(inLanguage({ ...hit, display_language: { de: 'xx' } }, 'de')).toMatchObject({ language: 'ar' })
+  })
+
+  it('gives each language the locale of its ISO 639-3 id', () => {
+    expect(localesOf([{ code: 'ar', id: 'ara' }, { code: 'sv', id: 'swe' }, { code: 'zh', id: 'zho' }, { code: 'fa', id: 'fas' }]))
+      .toEqual({ ar: 'ara', sv: 'swe', zh: 'cmn', fa: 'pes' })
+    expect(localesOf(undefined)).toEqual({})
+  })
+})
+
+describe('the package site fields', () => {
+  it('lists the sites to filter by in the package order, known slugs only', () => {
+    expect(filterSites(sites, ['islamicart', 'nope']).map((s) => s.slug)).toEqual(['islamicart'])
+    expect(filterSites(sites, undefined).map((s) => s.slug)).toEqual(['ceramics', 'islamicart'])
+  })
+
+  it('takes a link name and address only when the address is the site own', () => {
+    const path = '/item/abc'
+    const href = siteUrl(sites, 'islamicart', path)
+    expect(linkOf(sites, { site: 'islamicart', path, name: 'DIA', url: href })).toEqual({ name: 'DIA', href })
+    expect(linkOf(sites, { site: 'islamicart', path })).toEqual({ name: 'Discover Islamic Art', href })
+    expect(linkOf(sites, { site: 'islamicart', path, name: 'x', url: 'https://evil.test/#/item/abc' }).href).toBeNull()
+    expect(linkOf(sites, { site: 'nope', path, url: 'https://evil.test/' }).href).toBeNull()
   })
 })
