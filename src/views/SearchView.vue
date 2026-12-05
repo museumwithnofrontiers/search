@@ -84,11 +84,13 @@ function year(key, value) {
 const fieldLabel = (field) =>
   field === 'name' ? t('globalsearch.field.name')
     : field === 'keyword' ? t('catalogue.field.keywords')
-      : field === 'place' ? t('globalsearch.field.place')
-        : field === 'dynasty' ? t('catalogue.facet.periodDynasty')
-          : field === 'artist' ? t('globalsearch.field.artist')
-            : field === 'material' ? t('catalogue.field.material')
-              : ''
+      : field === 'location' ? t('catalogue.field.location')
+        : field === 'provenance' ? t('catalogue.field.provenance')
+          : field === 'dynasty' ? t('catalogue.facet.periodDynasty')
+            : field === 'artist' ? t('catalogue.field.artist')
+              : field === 'patron' ? t('catalogue.field.patron')
+                : field === 'material' ? t('catalogue.field.material')
+                  : ''
 
 // Each type's label, spelled out so the texts check can see every name.
 const typeLabel = (type) =>

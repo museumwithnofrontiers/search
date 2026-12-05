@@ -5,9 +5,8 @@ import { attributesOf, filterOf } from './contract.js'
 
 /**
  * Each package language's search locale, as the package gives it in the
- * manifest's language_details (`locale`, from search-data 1.2.0), the same
- * one the search service indexes it with; a 1.1.0 package gives only the
- * ISO 639-3 id.
+ * manifest's language_details (`locale`), the same one the search service
+ * indexes it with. A language without one gets none.
  *
  * @param {{ code: string, id: string, locale?: string }[]} [details] manifest.language_details
  * @returns {Record<string, string>}
@@ -15,8 +14,7 @@ import { attributesOf, filterOf } from './contract.js'
 export function localesOf(details = []) {
   const out = {}
   for (const d of Array.isArray(details) ? details : []) {
-    const locale = typeof d?.locale === 'string' ? d.locale : d?.id
-    if (typeof d?.code === 'string' && typeof locale === 'string') out[d.code] = locale
+    if (typeof d?.code === 'string' && typeof d?.locale === 'string') out[d.code] = d.locale
   }
   return out
 }
@@ -56,15 +54,14 @@ export async function searchItems(api, search, offset = 0, { fetch: fetchImpl = 
 }
 
 /**
- * What a result shows in the display language: the language the package
- * chose for it (display_language: that one, else English, else the first
- * with a name); for a package without that choice, the same rule here.
+ * What a result shows in the display language: the whole record in that
+ * language when it has a name there, else in English, else in the first
+ * language that has one (the platform's runtime fallback, as viewer-layout's
+ * `resultTexts`; the package chooses nothing).
  */
 export function inLanguage(hit, language) {
   const texts = hit?.texts ?? {}
-  const chosen = hit?.display_language?.[language]
-  const pick = typeof chosen === 'string' && texts[chosen]?.name ? chosen
-    : texts[language]?.name ? language : texts.en?.name ? 'en' : (hit.languages ?? []).find((l) => texts[l]?.name)
+  const pick = texts[language]?.name ? language : texts.en?.name ? 'en' : (hit?.languages ?? []).find((l) => texts[l]?.name)
   const t = pick ? texts[pick] : null
   return {
     language: pick ?? language,

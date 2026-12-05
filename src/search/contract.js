@@ -19,16 +19,19 @@ export const TYPES = ['object', 'monument', 'detail']
 
 /**
  * The fields a search can be limited to: legacy's database search form
- * (database_searchform.php), with Location and Provenance as one choice, and
- * Architect/Artist/Master and Patron as another, as the documents hold them.
- * Each lists its `texts.<language>.` fields; `tags` is the untranslated one.
+ * (database_searchform.php), as the documents hold them (search-data 2.0.0):
+ * Location (with the country, as legacy matched country names there) and
+ * Provenance apart, Patron apart from Architect/Artist/Master. Each lists its
+ * `texts.<language>.` fields; `tags` is the untranslated one.
  */
 export const FIELDS = {
   name: { texts: ['name', 'names'] },
   keyword: { texts: ['keywords', 'tags'], plain: ['tags'] },
-  place: { texts: ['place'] },
+  location: { texts: ['location', 'country'] },
+  provenance: { texts: ['provenance'] },
   dynasty: { texts: ['dynasty'] },
   artist: { texts: ['artist'] },
+  patron: { texts: ['patron'] },
   material: { texts: ['materials'] },
 }
 
@@ -97,15 +100,13 @@ export function toQuery(search) {
 
 /**
  * The sites a search can be narrowed to, in order: the package's filter_sites
- * (the sites a result opens in, by name), each one known to sites.json; for a
- * package without that list, every site but the search, by name.
+ * (the sites a result opens in, by name), each one known to sites.json.
  *
  * @param {Map<string, object>} sites siteIndex
  * @param {unknown} list sites.json filter_sites
  */
 export function filterSites(sites, list) {
-  if (Array.isArray(list)) return list.filter((slug) => sites.has(slug)).map((slug) => sites.get(slug))
-  return [...sites.values()].filter((s) => s.kind !== 'search').sort((a, b) => a.name.localeCompare(b.name))
+  return Array.isArray(list) ? list.filter((slug) => sites.has(slug)).map((slug) => sites.get(slug)) : []
 }
 
 /**
