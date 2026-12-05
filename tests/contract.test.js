@@ -14,12 +14,12 @@ const lists = { sites, languages: ['ar', 'en', 'fr'] }
 
 describe('parseQuery: only slugs from sites.json, never an address', () => {
   it('keeps every valid value', () => {
-    expect(parseQuery({ q: 'mihrab', in: 'place', since: '-300', until: '1500', searchlang: 'ar', site: 'ceramics', type: 'object', from: 'islamicart' }, lists)).toEqual({
-      q: 'mihrab', in: 'place', since: '-300', until: '1500', searchlang: 'ar', site: 'ceramics', type: 'object', from: 'islamicart',
+    expect(parseQuery({ q: 'mihrab', in: 'location', since: '-300', until: '1500', searchlang: 'ar', site: 'ceramics', type: 'object', from: 'islamicart' }, lists)).toEqual({
+      q: 'mihrab', in: 'location', since: '-300', until: '1500', searchlang: 'ar', site: 'ceramics', type: 'object', from: 'islamicart',
     })
   })
 
-  it.each(['location', 'description', '__proto__', 'constructor', 'toString', 'Name', ''])('drops in=%j', (value) => {
+  it.each(['place', 'description', '__proto__', 'constructor', 'toString', 'Name', ''])('drops in=%j', (value) => {
     expect(parseQuery({ q: 'x', in: value }, lists).in).toBe('')
   })
 
@@ -96,7 +96,10 @@ describe('the request', () => {
   it('searches one field in every language of the package, and every field without one', async () => {
     expect(attributesOf('', ['ar', 'en'])).toBeNull()
     expect(attributesOf('nope', ['ar', 'en'])).toBeNull()
-    expect(attributesOf('place', ['ar', 'en'])).toEqual(['texts.ar.place', 'texts.en.place'])
+    expect(attributesOf('location', ['ar', 'en'])).toEqual(['texts.ar.location', 'texts.ar.country', 'texts.en.location', 'texts.en.country'])
+    expect(attributesOf('patron', ['en'])).toEqual(['texts.en.patron'])
+    // An old link's field the package no longer has searches every field.
+    expect(attributesOf('place', ['en'])).toBeNull()
     expect(attributesOf('keyword', ['en'])).toEqual(['texts.en.keywords', 'texts.en.tags', 'tags'])
 
     const fetchImpl = vi.fn(async () => ({ ok: true, json: async () => ({ hits: [], estimatedTotalHits: 0 }) }))
@@ -115,18 +118,16 @@ describe('the request', () => {
     expect(inLanguage({ languages: ['ar'], texts: { ar: { name: 'محراب' } } }, 'fr')).toMatchObject({ language: 'ar', name: 'محراب' })
   })
 
-  it('shows a result in the language the package chose for it', () => {
+  it('chooses the language at runtime: a display_language in a document is never read', () => {
     const hit = { languages: ['ar', 'fr'], display_language: { de: 'fr' }, texts: { ar: { name: 'محراب' }, fr: { name: 'Mihrab (fr)' } } }
-    expect(inLanguage(hit, 'de')).toMatchObject({ language: 'fr', name: 'Mihrab (fr)' })
-    // A choice the texts do not back is ignored.
-    expect(inLanguage({ ...hit, display_language: { de: 'xx' } }, 'de')).toMatchObject({ language: 'ar' })
+    expect(inLanguage(hit, 'de')).toMatchObject({ language: 'ar', name: 'محراب' })
   })
 
   it('gives each language the locale the package gives it, with no table of its own', () => {
     expect(localesOf([{ code: 'ar', id: 'ara', locale: 'ara' }, { code: 'sv', id: 'swe', locale: 'swe' }, { code: 'zh', id: 'zho', locale: 'cmn' }, { code: 'fa', id: 'fas', locale: 'pes' }]))
       .toEqual({ ar: 'ara', sv: 'swe', zh: 'cmn', fa: 'pes' })
     // A 1.1.0 manifest has no locale: its ISO 639-3 id.
-    expect(localesOf([{ code: 'ar', id: 'ara' }, { code: 'sv', id: 'swe' }])).toEqual({ ar: 'ara', sv: 'swe' })
+    expect(localesOf([{ code: 'ar', id: 'ara' }, { code: 'sv', id: 'swe' }])).toEqual({})
     expect(localesOf(undefined)).toEqual({})
   })
 })
@@ -134,7 +135,7 @@ describe('the request', () => {
 describe('the package site fields', () => {
   it('lists the sites to filter by in the package order, known slugs only', () => {
     expect(filterSites(sites, ['islamicart', 'nope']).map((s) => s.slug)).toEqual(['islamicart'])
-    expect(filterSites(sites, undefined).map((s) => s.slug)).toEqual(['ceramics', 'islamicart'])
+    expect(filterSites(sites, undefined)).toEqual([])
   })
 
   it('takes a link name and address only when the address is the site own', () => {
