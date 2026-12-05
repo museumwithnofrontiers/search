@@ -3,20 +3,20 @@ import { attributesOf, filterOf } from './contract.js'
 // The one request this site makes: a search through the public edge
 // (search.metanull.eu), which adds the key itself and answers nothing else.
 
-/** Where Meilisearch names a language otherwise than its ISO 639-3 id. */
-const LOCALE_OVERRIDES = { fas: 'pes', zho: 'cmn' }
-
 /**
- * Each package language's Meilisearch locale, from the manifest's
- * language_details (ISO 639-3 ids), as the search service sets them.
+ * Each package language's search locale, as the package gives it in the
+ * manifest's language_details (`locale`, from search-data 1.2.0), the same
+ * one the search service indexes it with; a 1.1.0 package gives only the
+ * ISO 639-3 id.
  *
- * @param {{ code: string, id: string }[]} [details] manifest.language_details
+ * @param {{ code: string, id: string, locale?: string }[]} [details] manifest.language_details
  * @returns {Record<string, string>}
  */
 export function localesOf(details = []) {
   const out = {}
   for (const d of Array.isArray(details) ? details : []) {
-    if (typeof d?.code === 'string' && typeof d?.id === 'string') out[d.code] = LOCALE_OVERRIDES[d.id] ?? d.id
+    const locale = typeof d?.locale === 'string' ? d.locale : d?.id
+    if (typeof d?.code === 'string' && typeof locale === 'string') out[d.code] = locale
   }
   return out
 }

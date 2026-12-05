@@ -122,9 +122,11 @@ describe('the request', () => {
     expect(inLanguage({ ...hit, display_language: { de: 'xx' } }, 'de')).toMatchObject({ language: 'ar' })
   })
 
-  it('gives each language the locale of its ISO 639-3 id', () => {
-    expect(localesOf([{ code: 'ar', id: 'ara' }, { code: 'sv', id: 'swe' }, { code: 'zh', id: 'zho' }, { code: 'fa', id: 'fas' }]))
+  it('gives each language the locale the package gives it, with no table of its own', () => {
+    expect(localesOf([{ code: 'ar', id: 'ara', locale: 'ara' }, { code: 'sv', id: 'swe', locale: 'swe' }, { code: 'zh', id: 'zho', locale: 'cmn' }, { code: 'fa', id: 'fas', locale: 'pes' }]))
       .toEqual({ ar: 'ara', sv: 'swe', zh: 'cmn', fa: 'pes' })
+    // A 1.1.0 manifest has no locale: its ISO 639-3 id.
+    expect(localesOf([{ code: 'ar', id: 'ara' }, { code: 'sv', id: 'swe' }])).toEqual({ ar: 'ara', sv: 'swe' })
     expect(localesOf(undefined)).toEqual({})
   })
 })
