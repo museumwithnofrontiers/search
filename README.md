@@ -3,7 +3,8 @@
 The global search of the Museum With No Frontiers websites (inventory-app milestone M15, ADR 005): one search over every item a site shows, in every language, each result opening in the sites that show it.
 
 - **What it searches:** `https://search.metanull.eu`, the public edge of the inventory's Meilisearch, which answers only the search route. The index is loaded from the pinned `@museumwnf/search-data` by inventory-app's `scripts/search`.
-- **What it reads from its package:** `sites.json` (the sites by slug: name, origin, item route; `filter_sites`, the sites to narrow a search to) and `manifest.json` (the languages, with `language_details`: each one's ISO 639-3 id, which gives its search locale, and its name in itself). Never the documents.
+- **What it reads from its package:** `sites.json` (the sites by slug: name, origin, item route; `filter_sites`, the sites to narrow a search to) and `manifest.json` (the languages, with `language_details`: each one's ISO 639-3 id, its search `locale` and its name in itself). Never the documents.
+- **Interface languages:** ISO 639-1 codes, as viewer-i18n keys them (Swedish is `sv`). viewer-core reads an old link's legacy `lang=se` as `sv`.
 - **What it takes from each result, as the package chose it:** `display_language` (the language of texts shown in the display language), each link's `name` and `url` (taken only when it is the `sites.json` origin plus the route), and `date_to` for the years.
 - **Texts:** `@museumwnf/viewer-i18n/search` (`core`, `layout`, `catalogue`, `search`), plus `locales/` for its own entries (`globalsearch.*`).
 

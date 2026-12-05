@@ -19,12 +19,13 @@ const chrome = import.meta.glob('../theme/assets/**/*.{jpg,jpeg,png,gif,svg}', {
 
 // The interface comes in every language the search bundle of viewer-i18n is
 // complete in; the results come in every language of the package.
-const languages = ['ar', 'cs', 'de', 'el', 'en', 'es', 'fr', 'it', 'pt', 'se', 'tr']
+// ISO 639-1 codes, as viewer-i18n (7.0.0) and the package key them; an old
+// link with legacy's `se` still opens in Swedish (viewer-core 2.26.0).
+const languages = ['ar', 'cs', 'de', 'el', 'en', 'es', 'fr', 'it', 'pt', 'sv', 'tr']
 
 const nativeName = (code) => {
-  const tag = code === 'se' ? 'sv' : code
   try {
-    return new Intl.DisplayNames([tag], { type: 'language' }).of(tag)
+    return new Intl.DisplayNames([code], { type: 'language' }).of(code)
   } catch {
     return code.toUpperCase()
   }

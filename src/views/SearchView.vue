@@ -104,16 +104,12 @@ const languageName = (code) => {
   }
 }
 
-// The display language as the package names it: viewer-i18n's interface
-// calls Swedish `se`, the package (ISO 639-1) `sv`.
-const contentLanguage = computed(() => (locale.value === 'se' ? 'sv' : locale.value))
-
 const results = computed(() =>
   hits.value.map((hit) => ({
     id: hit.id,
     type: TYPES.includes(hit.type) ? hit.type : '',
     picture: typeof hit.picture === 'string' && hit.picture.startsWith('https://') ? hit.picture : '',
-    shown: inLanguage(hit, contentLanguage.value),
+    shown: inLanguage(hit, locale.value),
     links: (hit.sites ?? []).map((link) => linkOf(sites, link)).filter((link) => link.href),
   })),
 )
