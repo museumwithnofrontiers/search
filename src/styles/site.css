@@ -1,6 +1,7 @@
 /*
- * The search page. Colours and fonts come from theme/tokens.css; the form
- * takes the look of legacy's database search form on the MWNF portal
+ * The search page. Colours and fonts come from theme/tokens.css; the shared
+ * database search form (viewer-layout's StandaloneGlobalDatabaseSearch) takes
+ * the look of legacy's database search form on the MWNF portal
  * (database_searchform.php): square grey-ruled fields and its round blue
  * "Go" button.
  */
@@ -16,29 +17,18 @@ body {
   margin: 0 auto;
   padding: 1.5rem 1rem;
 }
-.search-form {
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-}
-.search-input,
-.search-field,
-.search-year,
-.search-filters select {
+.search-page .mwnf-gdb input:not([type='checkbox']),
+.search-page .mwnf-gdb select {
   min-height: 30px;
+  padding: 4px 8px;
   font: inherit;
   color: var(--mwnf-color-text);
   background: var(--mwnf-color-background);
   border: 1px solid #a9a9a9;
   border-radius: 0;
 }
-.search-input {
-  flex: 1;
-  min-width: 0;
-  padding: 5px 10px;
-}
-.search-submit,
-.search-more {
+.search-page .mwnf-gdb__actions button,
+.search-page .mwnf-gdb__more button {
   padding: 6px 20px;
   font: inherit;
   font-size: 16px;
@@ -48,98 +38,11 @@ body {
   border-radius: 20px;
   cursor: pointer;
 }
-.search-submit:hover,
-.search-more:hover {
+.search-page .mwnf-gdb__actions button:hover,
+.search-page .mwnf-gdb__more button:hover {
   background: var(--mwnf-standalone-db-go-hover-background, #12376b);
   border-color: var(--mwnf-standalone-db-go-hover-border, #12376b);
 }
-.search-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem 1.25rem;
-  margin: 0.75rem 0 1rem;
-}
-.search-filters label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  min-width: 0;
-  max-width: 100%;
-  font-size: 0.875rem;
-}
-/* The site list holds long names: it must not widen the page on a phone. */
-.search-filters select,
-.search-field {
-  max-width: 100%;
-}
-.search-results {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-.search-result {
-  display: flex;
-  gap: 0.75rem;
-  padding: 0.75rem 0;
-  border-bottom: 1px solid var(--mwnf-color-border, #dddddd);
-}
-.search-result__picture {
-  width: 6rem;
-  height: 6rem;
-  object-fit: cover;
-  flex: none;
-}
-.search-result__name {
-  margin: 0 0 0.25rem;
-  font-weight: 600;
-}
-.search-result__meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 0.75rem;
-  margin: 0 0 0.25rem;
-  font-size: 0.875rem;
-  color: var(--mwnf-color-muted, #555555);
-}
-.search-result__open {
-  margin: 0;
-  font-size: 0.875rem;
-}
-.search-error {
-  color: var(--mwnf-color-error, #a00000);
-}
-.search-more {
-  margin: 1rem 0;
-}
-@media (max-width: 40rem) {
-  .search-result__picture {
-    width: 4rem;
-    height: 4rem;
-  }
-}
-/* Legacy's form puts the field to search in before the words. */
-.search-field {
-  flex: none;
-  max-width: 40%;
-  padding: 0 6px;
-}
-/* A year has at most six digits and a sign. */
-.search-year {
-  width: 7.5rem;
-  padding: 5px 8px;
-}
-.search-hint {
-  flex-basis: 100%;
-  margin: -0.25rem 0 0;
-  font-size: 0.8125rem;
-  color: var(--mwnf-color-muted, #555555);
-}
-@media (max-width: 40rem) {
-  .search-form {
-    flex-wrap: wrap;
-  }
-  .search-field {
-    max-width: none;
-    flex-basis: 100%;
-  }
+.search-page .mwnf-gdb__name {
+  color: var(--mwnf-color-link, #12376b);
 }

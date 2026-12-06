@@ -15,9 +15,10 @@ describe('the search site', () => {
     // Legacy's portal chrome: the title on the banner, the portal's links in the header.
     expect(host.querySelector('.mwnf-standalone-banner__title').textContent.trim()).toBe('Search Overall MWNF Database')
     expect(host.textContent).toContain('MWNF Portal')
-    expect(host.querySelector('form[role="search"] input')).not.toBeNull()
-    // Nothing is searched before a text is typed.
-    expect(fetch).not.toHaveBeenCalled()
+    // The shared database search: three rows and their fields.
+    expect(host.querySelectorAll('.mwnf-gdb__q')).toHaveLength(3)
+    // Nothing is searched before a text is typed: only the data files are read.
+    expect(fetch.mock.calls.every(([url]) => String(url).includes('/data/'))).toBe(true)
     app.unmount()
     vi.unstubAllGlobals()
   }, 20000)
