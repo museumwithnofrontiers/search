@@ -15,7 +15,7 @@
     "namespace": "globalsearch"
   },
   "dependencies": {
-    "@museumwnf/search-data": "^2.0.4",
+    "@museumwnf/search-data": "^2.0.5",
     "@museumwnf/viewer-core": "^4.0.0",
     "@museumwnf/viewer-i18n": "^7.2.1",
     "@museumwnf/viewer-layout": "^3.104.0",
