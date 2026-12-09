@@ -18,7 +18,7 @@
     "@museumwnf/search-data": "^2.1.0",
     "@museumwnf/viewer-core": "^4.1.0",
     "@museumwnf/viewer-i18n": "^7.3.0",
-    "@museumwnf/viewer-layout": "^3.105.0",
+    "@museumwnf/viewer-layout": "^3.106.0",
     "vue": "^3.5.46",
     "vue-router": "^5.5.3"
   },
