@@ -8,7 +8,7 @@ import { StandaloneGlobalDatabaseSearch } from '@museumwnf/viewer-layout/standal
 // family sites' Database pages use (search pass 8, S10): legacy's three rows
 // of a text and a field, the years, the search language, the country,
 // partner, dynasty and tag filters, and, with no site scope, the type and
-// site filters and the way back to the site a visitor came from (`from`).
+// site filters and the way back to the site a visitor came from (`source`).
 // The address holds the search, so a result list can be shared.
 //
 // The filter labels, sites.json and the languages are this site's own copy of

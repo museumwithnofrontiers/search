@@ -1,5 +1,5 @@
 import { mwnfLinks, sectionMeta } from '@museumwnf/viewer-core'
-import { mwnfSocialLinks } from '@museumwnf/viewer-layout'
+import { DATABASE_QUERY_REFS, mwnfSocialLinks } from '@museumwnf/viewer-layout'
 import { StandaloneShell } from '@museumwnf/viewer-layout/standalone'
 import manifest from '@museumwnf/search-data/manifest.json'
 import SearchView from './views/SearchView.vue'
@@ -16,6 +16,9 @@ const chrome = import.meta.glob('../theme/assets/**/*.{jpg,jpeg,png,gif,svg}', {
 // every site's items through the public edge and opens each result in the
 // sites that show it. It reads `sites.json` and `manifest.json` from its
 // package, never the documents: those are the search service's.
+
+// A site's slug (sites.json): lower case, never a year.
+const SITE_SLUG = /^[a-z][a-z0-9-]*$/
 
 // The interface comes in every language the search bundle of viewer-i18n is
 // complete in; the results come in every language of the package.
@@ -79,8 +82,23 @@ export default {
   // The search is the site's one page, titled on its banner as legacy's
   // page was. Its own section, not `home`, so the shell draws an inner
   // page's band.
+  //
+  // ADR 009: the period is `from`/`to`, the site a visitor came from
+  // `source`. A link written before (3.x) named that site `from`: a `from`
+  // that is a site slug, not a year, is read as `source`. The partner,
+  // dynasty and tag filters keep their full UUIDs, which the index filters on.
   extraViews: [
-    { path: '/', name: 'home', component: SearchView, meta: { section: 'search', bannerTitle: 'layout.globalSearch.label' } },
+    {
+      path: '/',
+      name: 'home',
+      component: SearchView,
+      meta: {
+        section: 'search',
+        bannerTitle: 'layout.globalSearch.label',
+        queryAliases: { from: (value) => (SITE_SLUG.test(String(value ?? '')) ? 'source' : null) },
+        queryRefs: DATABASE_QUERY_REFS,
+      },
+    },
   ],
   legacyRoutes: [],
   meta: sectionMeta(),
