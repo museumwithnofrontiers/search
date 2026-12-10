@@ -22,4 +22,25 @@ describe('the search site', () => {
     app.unmount()
     vi.unstubAllGlobals()
   }, 20000)
+
+  // ADR 009: the address names the period `from`/`to` and the site the
+  // visitor came from `source`; a 3.x link's `from=<slug>` is that site.
+  it('reads an old link: from a site, since a year', async () => {
+    vi.stubGlobal('fetch', vi.fn())
+    const { app, router } = await mountSite(config, messages, '#/?q=bowl&from=islamicart&since=1200&until=1500')
+    await vi.waitFor(() => expect(router.currentRoute.value.query.source).toBe('islamicart'))
+    expect(router.currentRoute.value.query).toMatchObject({ q: 'bowl', source: 'islamicart', from: '1200', to: '1500' })
+    app.unmount()
+    vi.unstubAllGlobals()
+  }, 20000)
+
+  it("keeps a partner filter's full UUID, which the index filters on", async () => {
+    vi.stubGlobal('fetch', vi.fn())
+    const partner = '7712e497-33e4-5529-91c3-47abff00f87c'
+    const { app, router } = await mountSite(config, messages, `#/?q=bowl&partner=${partner}`)
+    await vi.waitFor(() => expect(router.currentRoute.value.query.q).toBe('bowl'))
+    expect(router.currentRoute.value.query.partner).toBe(partner)
+    app.unmount()
+    vi.unstubAllGlobals()
+  }, 20000)
 })
