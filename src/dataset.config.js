@@ -1,7 +1,7 @@
 import { mwnfLinks, sectionMeta } from '@museumwnf/viewer-core'
 import { DATABASE_QUERY_REFS, mwnfSocialLinks } from '@museumwnf/viewer-layout'
 import { StandaloneShell } from '@museumwnf/viewer-layout/standalone'
-import manifest from '@museumwnf/search-data/manifest.json'
+import manifest from '../data/manifest.json'
 import SearchView from './views/SearchView.vue'
 
 // The chrome is legacy's MWNF portal's own pictures (database_searchform.php),
@@ -14,15 +14,16 @@ const chrome = import.meta.glob('../theme/assets/**/*.{jpg,jpeg,png,gif,svg}', {
 
 // The global search (inventory-app M15, ADR 005): one page that searches
 // every site's items through the public edge and opens each result in the
-// sites that show it. It reads `sites.json` and `manifest.json` from its
-// package, never the documents: those are the search service's.
+// sites that show it. It reads `sites.json` and `manifest.json` from data/
+// (committed in this repository), never the documents: those are the search
+// service's.
 
 // A site's slug (sites.json): lower case, never a year.
 const SITE_SLUG = /^[a-z][a-z0-9-]*$/
 
 // The interface comes in every language the search bundle of viewer-i18n is
-// complete in; the results come in every language of the package.
-// ISO 639-1 codes, as viewer-i18n (7.0.0) and the package key them; an old
+// complete in; the results come in every language of manifest.json.
+// ISO 639-1 codes, as viewer-i18n (7.0.0) and manifest.json key them; an old
 // link with legacy's `se` still opens in Swedish (viewer-core 2.26.0).
 const languages = ['ar', 'cs', 'de', 'el', 'en', 'es', 'fr', 'it', 'pt', 'sv', 'tr']
 
@@ -35,7 +36,6 @@ const nativeName = (code) => {
 }
 
 export default {
-  datasetPackage: '@museumwnf/search-data',
   siteName: 'Museum With No Frontiers',
   site: { origin: 'https://museumwithnofrontiers.github.io/search', slug: 'search' },
 

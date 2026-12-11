@@ -1,0 +1,2 @@
+# The search files are published byte for byte (scripts/check-data.mjs, vite.config.js).
+/data/** -text

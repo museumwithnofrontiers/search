@@ -1,23 +1,28 @@
 import { readFileSync, readdirSync } from 'node:fs'
-import { createRequire } from 'node:module'
-import { dirname, join } from 'node:path'
+import { join, resolve } from 'node:path'
 import vue from '@vitejs/plugin-vue'
 import { defineConfig } from 'vite'
 import { defineViewerConfig } from '@museumwnf/viewer-core/vite'
 
-// The shape every website's vite.config.js needs — the data-package alias,
-// the optimizeDeps split that keeps a single copy of Vue in dev, and the
-// Vitest environment — from viewer-core's own `./vite` entry.
+// The search files committed in this repository (inventory-app ADR 008 §3):
+// the export on the inventory server opens a pull request with them, and
+// scripts/check-data.mjs checks them before merge.
+const DATA_DIR = 'data'
+
+// The shape every website's vite.config.js needs — the data alias, the
+// optimizeDeps split that keeps a single copy of Vue in dev, and the Vitest
+// environment — from viewer-core's own `./vite` entry. `dataDir` points the
+// data alias at the committed folder instead of an installed package.
 const viewerConfig = defineViewerConfig({
-  dataPackage: '@museumwnf/search-data',
+  dataDir: DATA_DIR,
   plugins: [vue(), searchData()],
 })
 
 // The search product's files the other sites' database search reads (ADR 005
-// point 12): the package's sites.json, manifest.json and filters/, published
-// with this site's pages under data/, so a site never reads another's package.
+// point 12): sites.json, manifest.json and filters/, published with this
+// site's pages under data/, so a site never reads another's files.
 function searchData() {
-  const root = dirname(createRequire(import.meta.url).resolve('@museumwnf/search-data/manifest.json'))
+  const root = resolve(DATA_DIR)
   return {
     name: 'search-data-files',
     apply: 'build',

@@ -13,6 +13,20 @@ jobs:
     # left behind in a file npm does not read.
     if: ${{ !endsWith(github.repository, '/website-template') }}
     uses: museumwithnofrontiers/viewer-workflows/.github/workflows/website-ci.yml@v1.14.0
+  # The search files committed under data/ (inventory-app ADR 008): the
+  # export on the inventory server opens a pull request with them, and this
+  # checks them before merge. Node only, no install.
+  data:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Check data/
+        run: node scripts/check-data.mjs
   locales:
     # Guarded like the rest since the texts gained placeholders of their own:
     # __SITE_NAMESPACE__ is not a name, so the template's own locales/en.json
