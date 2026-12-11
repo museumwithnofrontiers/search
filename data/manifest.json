@@ -1,1 +1,200 @@
-{"generatedAt":"2026-12-10T16:00:09.000Z","schema":"mwnf.search/2","name":"@museumwnf/search-data","languages":["ar","cs","de","el","en","es","fr","he","it","pt","sv","tr"],"language_details":[{"code":"ar","id":"ara","name":"العربية","locale":"ara"},{"code":"cs","id":"ces","name":"čeština","locale":"ces"},{"code":"de","id":"deu","name":"Deutsch","locale":"deu"},{"code":"el","id":"ell","name":"Ελληνικά","locale":"ell"},{"code":"en","id":"eng","name":"English","locale":"eng"},{"code":"es","id":"spa","name":"español","locale":"spa"},{"code":"fr","id":"fra","name":"français","locale":"fra"},{"code":"he","id":"heb","name":"עברית","locale":"heb"},{"code":"it","id":"ita","name":"italiano","locale":"ita"},{"code":"pt","id":"por","name":"português","locale":"por"},{"code":"sv","id":"swe","name":"svenska","locale":"swe"},{"code":"tr","id":"tur","name":"Türkçe","locale":"tur"}],"counts":{"documents":9411,"excluded_no_site":328,"by_type":{"detail":882,"monument":2071,"object":6458},"by_language":{"ar":2447,"cs":264,"de":780,"el":50,"en":9409,"es":1990,"fr":2460,"he":1,"it":1121,"pt":536,"sv":4,"tr":146},"sites":88},"shards":[{"file":"documents/0.ndjson","documents":592,"sha256":"91015b5846dca95fd02e9a3e742afbb931dfafe8f0bb0ff5ee17437c7e33af8d"},{"file":"documents/1.ndjson","documents":581,"sha256":"796d601f5ca0fa5a6f966f10ebe6d8d82d92053ef03451740082dce95b70ed5e"},{"file":"documents/2.ndjson","documents":569,"sha256":"e9ac3beb5fefa633c1621baaa064c50748816ec4751ad84b51dfc48bc3936655"},{"file":"documents/3.ndjson","documents":578,"sha256":"26b17ee73c230131b457f97bcef5709ab4e5ccb159eddd391b4903cba3303814"},{"file":"documents/4.ndjson","documents":593,"sha256":"0fc56be106f9179e97d9cbed687dbb68bf591b35ac5ca89752541bca7b6a95fe"},{"file":"documents/5.ndjson","documents":623,"sha256":"950631f0218e738ddf45dee88b724e9ad7ce1435bb06f2743bbd85735da5fcc9"},{"file":"documents/6.ndjson","documents":619,"sha256":"49a07d7c331e4f4871e67c97688fb122a332885e2701a0a0e69277b3f093c8f8"},{"file":"documents/7.ndjson","documents":538,"sha256":"9147cb93dccb5cf99cc3d557034ed97a53a4b7c658e750f9b0125ef9c437b590"},{"file":"documents/8.ndjson","documents":657,"sha256":"3ed1d69821becbe66ca84a8e8ac583202f00ef05fc937862c9e4ed80cc5183a3"},{"file":"documents/9.ndjson","documents":596,"sha256":"b0b712420a6d8ec80f9dc200d13054e9729ea45d89c9cf64813bfc6bd57baf3c"},{"file":"documents/a.ndjson","documents":585,"sha256":"408b6e3dd8895b0272cbdaaadc24acd1e82ca1e89e8a58fac1144255f43285d7"},{"file":"documents/b.ndjson","documents":602,"sha256":"f4b35afd8ec7ae6f5eb8667b4cfa76e33777d85245debb3246aeb62aeb84947c"},{"file":"documents/c.ndjson","documents":551,"sha256":"d8d3c1c5e41a0143586bc7f12bdb98c018efa8a25615c09617c3b4d44fe6b7f1"},{"file":"documents/d.ndjson","documents":548,"sha256":"96239d5da7f8dfeec99497e5ffab2542b12f822f21063927595857569d970b7d"},{"file":"documents/e.ndjson","documents":604,"sha256":"b9306cc3d9f341ef1cf457c01ad8c71e52c74a308d07a0ac361765f36ccef302"},{"file":"documents/f.ndjson","documents":575,"sha256":"38fd747c67707fd2f328df82a3c58184381e89d3377fc169e78ddda214b41be7"}]}
+{
+  "schema": "mwnf.search/3",
+  "name": "@museumwnf/search-data",
+  "generatedAt": "2026-12-11T14:18:10.479Z",
+  "export_id": "20261211T1418Z",
+  "languages": [
+    "ar",
+    "cs",
+    "de",
+    "el",
+    "en",
+    "es",
+    "fr",
+    "he",
+    "it",
+    "pt",
+    "sv",
+    "tr"
+  ],
+  "language_details": [
+    {
+      "code": "ar",
+      "id": "ara",
+      "name": "العربية",
+      "locale": "ara"
+    },
+    {
+      "code": "cs",
+      "id": "ces",
+      "name": "čeština",
+      "locale": "ces"
+    },
+    {
+      "code": "de",
+      "id": "deu",
+      "name": "Deutsch",
+      "locale": "deu"
+    },
+    {
+      "code": "el",
+      "id": "ell",
+      "name": "Ελληνικά",
+      "locale": "ell"
+    },
+    {
+      "code": "en",
+      "id": "eng",
+      "name": "English",
+      "locale": "eng"
+    },
+    {
+      "code": "es",
+      "id": "spa",
+      "name": "español",
+      "locale": "spa"
+    },
+    {
+      "code": "fr",
+      "id": "fra",
+      "name": "français",
+      "locale": "fra"
+    },
+    {
+      "code": "he",
+      "id": "heb",
+      "name": "עברית",
+      "locale": "heb"
+    },
+    {
+      "code": "it",
+      "id": "ita",
+      "name": "italiano",
+      "locale": "ita"
+    },
+    {
+      "code": "pt",
+      "id": "por",
+      "name": "português",
+      "locale": "por"
+    },
+    {
+      "code": "sv",
+      "id": "swe",
+      "name": "svenska",
+      "locale": "swe"
+    },
+    {
+      "code": "tr",
+      "id": "tur",
+      "name": "Türkçe",
+      "locale": "tur"
+    }
+  ],
+  "counts": {
+    "documents": 9411,
+    "excluded_no_site": 328,
+    "by_type": {
+      "detail": 882,
+      "monument": 2071,
+      "object": 6458
+    },
+    "by_language": {
+      "ar": 2447,
+      "cs": 264,
+      "de": 780,
+      "el": 50,
+      "en": 9409,
+      "es": 1990,
+      "fr": 2460,
+      "he": 1,
+      "it": 1121,
+      "pt": 536,
+      "sv": 4,
+      "tr": 146
+    },
+    "sites": 88
+  },
+  "shards": [
+    {
+      "file": "documents/0.ndjson",
+      "documents": 592,
+      "sha256": "10c26b384d22ea2943a63f8ca26e2b5137832cfb3410a8ffd279692de92eb281"
+    },
+    {
+      "file": "documents/1.ndjson",
+      "documents": 581,
+      "sha256": "8612e62a0939bed5ceab19d494e9c678ce79c1561fd1b9e0b699a3318203692f"
+    },
+    {
+      "file": "documents/2.ndjson",
+      "documents": 569,
+      "sha256": "f8ef20c6fbb74433969bbb245b1122eeacba77757e17930f4fb0ee454de8c87b"
+    },
+    {
+      "file": "documents/3.ndjson",
+      "documents": 578,
+      "sha256": "a6069b06fc28706171fa2f1e57613d1ef03413e6d9b04f821dfde72ac5ec6dc4"
+    },
+    {
+      "file": "documents/4.ndjson",
+      "documents": 593,
+      "sha256": "053adebff5488b25d5b9d5e276a26032659e1fd59674b6222c384ad3b296e6f6"
+    },
+    {
+      "file": "documents/5.ndjson",
+      "documents": 623,
+      "sha256": "82c43ffd6e8e69688dc9d9a6b6c18838340180b957afdc738785254244a2f620"
+    },
+    {
+      "file": "documents/6.ndjson",
+      "documents": 619,
+      "sha256": "c908f2e96167c63dcbf34b15a12b07ebfe5ab8b4e4776a324ab792b9276768df"
+    },
+    {
+      "file": "documents/7.ndjson",
+      "documents": 538,
+      "sha256": "3ae0009cddefbd45043de2b89afe77e825f60b8f3ef7c2b869a2ff7a31cf1793"
+    },
+    {
+      "file": "documents/8.ndjson",
+      "documents": 657,
+      "sha256": "ed92d6ee6a6ee68bcdb42c28fc5dffcb4544466004fefa5d87328da69fe1c78e"
+    },
+    {
+      "file": "documents/9.ndjson",
+      "documents": 596,
+      "sha256": "9ad652f8b131c60d9ce3a3c39132d59f033966cf472bb5033ba6c91332bdfb6c"
+    },
+    {
+      "file": "documents/a.ndjson",
+      "documents": 585,
+      "sha256": "e15179cedbc8757faf02503dbf6a9d81a6d59726b1a333866db14dfe3f1c6885"
+    },
+    {
+      "file": "documents/b.ndjson",
+      "documents": 602,
+      "sha256": "6b952c118ca90ca524b72092cb66de2ac50a044e8d0b4646f0fdb9a5bb2e7503"
+    },
+    {
+      "file": "documents/c.ndjson",
+      "documents": 551,
+      "sha256": "1ea1e66fb0354e26d186f224faad0526a6149ca5f24024c54d8a3091f29b5fe4"
+    },
+    {
+      "file": "documents/d.ndjson",
+      "documents": 548,
+      "sha256": "da65bceb04f39783f0084fa58ae03d67476a72fc5d548a5e0b640e5775271dc2"
+    },
+    {
+      "file": "documents/e.ndjson",
+      "documents": 604,
+      "sha256": "d228fe837bd34845ce9fadaa304ca0cbe10fe028acb04536c4c9cc22afbb932a"
+    },
+    {
+      "file": "documents/f.ndjson",
+      "documents": 575,
+      "sha256": "7428c3d540d382edd3149024b86103b7fbe2498c697bb3fb40933385362058b5"
+    }
+  ]
+}
