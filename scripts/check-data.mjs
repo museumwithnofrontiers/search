@@ -6,13 +6,18 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs'
 import { join, resolve } from 'node:path'
 
-const SCHEMA = 'mwnf.search/2'
+// mwnf.search/3 adds a card text to the documents (inventory-app ADR 008 §4);
+// the files here keep their shape in both.
+const SCHEMAS = ['mwnf.search/2', 'mwnf.search/3']
+const EXPORT_ID = /^\d{8}T\d{4}Z$/
 const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
 const LANGUAGE = /^[a-z]{2}$/
 const TAG_FILE = /^tags-([a-z]{2})-([a-z]+)\.json$/
 
 const dir = resolve(process.argv[2] ?? 'data')
 const errors = []
+// One export writes every file: they all carry the same schema.
+const schemas = new Set()
 const fail = (file, message) => errors.push(`${file}: ${message}`)
 
 const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v)
@@ -31,7 +36,8 @@ function read(file) {
       fail(file, 'is not a JSON object')
       return null
     }
-    if (value.schema !== SCHEMA) fail(file, `schema is ${JSON.stringify(value.schema)}, expected ${SCHEMA}`)
+    if (!SCHEMAS.includes(value.schema)) fail(file, `schema is ${JSON.stringify(value.schema)}, expected one of ${SCHEMAS.join(', ')}`)
+    else schemas.add(value.schema)
     return value
   } catch (error) {
     fail(file, `does not parse: ${error.message}`)
@@ -52,6 +58,9 @@ const manifest = read('manifest.json')
 if (manifest) {
   if (!Array.isArray(manifest.languages) || manifest.languages.length === 0) fail('manifest.json', 'languages is not a non-empty array')
   else manifest.languages.forEach((code, i) => LANGUAGE.test(code) || fail('manifest.json', `languages[${i}] ${JSON.stringify(code)} is not a two-letter code`))
+  if (manifest.export_id !== undefined && !(typeof manifest.export_id === 'string' && EXPORT_ID.test(manifest.export_id))) {
+    fail('manifest.json', `export_id ${JSON.stringify(manifest.export_id)} does not match ${EXPORT_ID}`)
+  }
 }
 
 // sites.json: every site the results link to, by slug and origin.
@@ -118,9 +127,11 @@ for (const name of filterFiles) {
   })
 }
 
+if (schemas.size > 1) fail('data/', `the files mix schemas ${[...schemas].sort().join(' and ')}: they come from one export`)
+
 if (errors.length) {
   console.error(`${errors.length} problem(s) in ${dir}:`)
   for (const error of errors) console.error(`- ${error}`)
   process.exit(1)
 }
-console.log(`data/ is well formed: manifest.json, sites.json (${sites.sites.length} sites), ${filterFiles.length} filter files.`)
+console.log(`data/ is well formed (${[...schemas][0]}): manifest.json, sites.json (${sites.sites.length} sites), ${filterFiles.length} filter files.`)
