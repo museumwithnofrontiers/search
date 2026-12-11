@@ -11,8 +11,8 @@ import { StandaloneGlobalDatabaseSearch } from '@museumwnf/viewer-layout/standal
 // site filters and the way back to the site a visitor came from (`source`).
 // The address holds the search, so a result list can be shared.
 //
-// The filter labels, sites.json and the languages are this site's own copy of
-// its package, published under data/ (vite.config.js); in development, where
+// The filter labels, sites.json and the languages are the files committed
+// under data/, which vite.config.js publishes there; in development, where
 // data/ is not built, the published copy.
 const config = useSiteConfig()
 const dataUrl = import.meta.env.DEV ? undefined : `${import.meta.env.BASE_URL}data/`
