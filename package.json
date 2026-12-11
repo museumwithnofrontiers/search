@@ -19,7 +19,7 @@
     "@museumwnf/viewer-i18n": "^7.3.1",
     "@museumwnf/viewer-layout": "^4.1.2",
     "vue": "^3.5.47",
-    "vue-router": "^5.5.3"
+    "vue-router": "^5.6.1"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
