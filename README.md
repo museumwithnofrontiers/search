@@ -46,7 +46,10 @@ See [LICENSE.md](LICENSE.md).
 
 ## The data files
 
-`data/` holds `sites.json`, `manifest.json` and `filters/`, committed in this repository (inventory-app ADR 008, point 3). After each load of the search index, the export on the inventory server opens a pull request here with the new files. They are not edited by hand.
+`data/` holds `sites.json`, `manifest.json` and `filters/`, committed in this repository (inventory-app ADR 008, point 3). They are not edited by hand.
+
+- **Where they come from:** the inventory's search export. inventory-app's workflow "Deploy search to OVH" (`.github/workflows/deploy-search-ovh.yml`) exports the search on the inventory server and loads it into the index. After the load, its job `data-prs` opens a pull request here on the branch `chore/search-data-<export id>` with the export's `sites.json`, `manifest.json` and `filters/` under `data/`, and turns on auto-merge.
+- **How they are updated:** each run of that workflow that loads an export. The pull request merges when its checks pass, and the merge deploys the site. An export whose files are the same as `data/` opens no pull request.
 
 - **Checked in CI:** `node scripts/check-data.mjs` (Node only, no dependency) checks that every file parses and that all of them carry the same schema, `mwnf.search/2` or `mwnf.search/3`, that `manifest.json`'s `export_id`, when present, matches `^\d{8}T\d{4}Z$`, that each `filters/` file is well formed and named after its language and category, and that every slug in `sites.json` matches `^[a-z0-9]+(-[a-z0-9]+)*$`, appears once and has an https `origin`.
 - **Read by the site:** viewer-core's `defineViewerConfig({ dataDir: 'data' })` points its data alias at the folder, and `src/dataset.config.js` imports `data/manifest.json` for the languages.
