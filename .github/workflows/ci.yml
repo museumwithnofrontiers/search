@@ -12,7 +12,7 @@ jobs:
     # the preinstall check additionally fails the install if a placeholder was
     # left behind in a file npm does not read.
     if: ${{ !endsWith(github.repository, '/website-template') }}
-    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/website-ci.yml@v1.14.0
+    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/website-ci.yml@v1.15.0
   # The search files committed under data/ (inventory-app ADR 008): the
   # export on the inventory server opens a pull request with them, and this
   # checks them before merge. Node only, no install.
@@ -33,7 +33,7 @@ jobs:
     # cannot pass the check a real website has to pass. scripts/check-placeholders.js
     # is what refuses a copy that still carries it.
     if: ${{ !endsWith(github.repository, '/website-template') }}
-    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/locale-validate.yml@v1.14.0
+    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/locale-validate.yml@v1.15.0
   # locales merges a green text-only PR with the workflow token, which starts
   # no Deploy; this starts it once the merge lands.
   deploy-texts:
@@ -42,4 +42,4 @@ jobs:
     permissions:
       actions: write
       pull-requests: read
-    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/website-text-deploy.yml@v1.14.0
+    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/website-text-deploy.yml@v1.15.0
