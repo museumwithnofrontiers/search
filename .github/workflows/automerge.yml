@@ -6,7 +6,7 @@ permissions:
   pull-requests: write
 jobs:
   automerge:
-    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/dependabot-automerge.yml@v1.15.0
+    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/dependabot-automerge.yml@v1.16.0
   # The auto-merge is made with the workflow token, which starts no Deploy;
   # this starts it once the merge lands.
   deploy:
@@ -15,4 +15,4 @@ jobs:
     permissions:
       actions: write
       pull-requests: read
-    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/website-text-deploy.yml@v1.15.0
+    uses: museumwithnofrontiers/viewer-workflows/.github/workflows/website-text-deploy.yml@v1.16.0
